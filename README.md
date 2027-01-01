@@ -135,6 +135,22 @@ Device tree ile aynı hedefe yazan vendor config'i kalmadı:
    modülüydü ve device `BoardConfig.mk` içindeki `BOARD_PROVIDES_LIBRIL`
    kaldırılarak düzeltildi. Güncel build durumu plan ve `refs-notes.md` §11’de.
 
+## Binary blob düzeltmeleri
+
+### gps.default.so — codec_sock yolu (v1.19 / Build-49)
+
+- `proprietary/lib/hw/gps.default.so` içindeki `/data/misc/codec_sock`
+  (21 byte) → `/data/misc/gps/c_sock` (21 byte). Aynı uzunlukta olduğu için
+  ELF yapısı değişmez; yalnızca string değişir.
+- Eski SHA256: `7104012d6bf5ccd1bfada08b2abb417f242fe36ab648e8429a0c384078c3a88f`
+- Yeni SHA256: `4b098e9e2bea1e3b40e2f4bca1c4462554791c7eec18e2a68d6403f2e8a3ac54`
+- Gerekçe: GNSS servisi `/data/misc/codec_sock` soketini yaratınca
+  `gps:inet` sahipliği oluşuyordu; `/data/misc` sticky bit'i nedeniyle
+  `cameraserver`/`mediaserver` aynı yola erişemiyor, `media.camera`
+  yayınlanmıyordu. Yol `/data/misc/gps` altına taşındı; GNSS servisinden
+  `misc` grubu kaldırıldı.
+- Yedek: `E:\LOS16\04-LOGS\boot-49\gps.default.so.v1.18.bak`
+
 ## Kaynaklar
 - Oreo vendor: `/home/aden/android/los16_refs/vendor_grandppltedx`
   (`lineage-15.1`, `d7d1ff06`).
