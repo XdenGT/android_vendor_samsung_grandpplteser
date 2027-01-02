@@ -151,6 +151,21 @@ Device tree ile aynı hedefe yazan vendor config'i kalmadı:
   `misc` grubu kaldırıldı.
 - Yedek: `E:\LOS16\04-LOGS\boot-49\gps.default.so.v1.18.bak`
 
+### GNSS — CM13 mnld + CM13 gps.default.so (v1.20 / Build-50)
+
+- `proprietary/xbin/mnld`: Oreo `59cd2edc...` → CM13 `c4463cf6...`.
+- `proprietary/lib/hw/gps.default.so`: Oreo c_sock `4b098e9e...` → CM13
+  orijinal `96c7b8ec...` üzerine c_sock yaması `65f6c649...`.
+- `libmnl` `ac117a9f...` ve `mtk_agpsd` `6743a898...` değişmedi.
+- Gerekçe: v1.19 A/B'de CM13 mnld + CM13 HAL açık havada 7 uydu / fix /
+  `GET_RTC_OK=18` aldı; Oreo çifti 1–3 uydu / 0 fix / `GET_RTC_FAIL` idi.
+  LNA pini GPIO79 ve kernel/DTS değişmedi.
+- Yedek: `E:\LOS16\04-LOGS\v120-backup\mnld-oreo-vendor`,
+  `gps-default-oreo-vendor`.
+- **Known issue (v1.20.1'de incelenecek):** `tombstone_13` — `mnld` child
+  SIGSEGV at `strncmp`/`__libc_init` (17:55); parent `mnld` PID stable,
+  GNSS fix works.
+
 ## Kaynaklar
 - Oreo vendor: `/home/aden/android/los16_refs/vendor_grandppltedx`
   (`lineage-15.1`, `d7d1ff06`).
